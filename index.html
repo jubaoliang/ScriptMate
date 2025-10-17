@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScriptMate - Your Intelligent Script Partner</title>
+    <meta name="description" content="ScriptMate makes command-line collaboration as seamless as working with a trusted companion. Generate shell commands from natural language descriptions.">
+    <meta name="keywords" content="scriptmate, command-line, cli, natural language, shell commands, automation, developer tools">
+    <meta name="author" content="ScriptMate Team">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="ScriptMate - Your Intelligent Script Partner">
+    <meta property="og:description" content="Generate shell commands from natural language descriptions. Make command-line collaboration seamless.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.com/jubaoliang/scriptmate">
+    <meta property="og:image" content="https://raw.githubusercontent.com/jubaoliang/scriptmate/main/assets/og-image.png">
+    <meta property="og:site_name" content="ScriptMate">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ScriptMate - Your Intelligent Script Partner">
+    <meta name="twitter:description" content="Generate shell commands from natural language descriptions. Make command-line collaboration seamless.">
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/jubaoliang/scriptmate/main/assets/og-image.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "ScriptMate",
+        "description": "Your Intelligent Script Partner - Making command-line collaboration as seamless as working with a trusted companion",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "author": {
+            "@type": "Organization",
+            "name": "ScriptMate Team"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "softwareVersion": "1.0.0"
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+
+    <!-- Performance Optimizations -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Fonts with performance optimization -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Preload critical resources -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+
+    <!-- Additional SEO -->
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="en">
+    <meta name="revisit-after" content="7 days">
+    <meta name="generator" content="ScriptMate">
+
+    <!-- Styles -->
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f59e0b;
+            --accent: #10b981;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --bg: #ffffff;
+            --bg-alt: #f8fafc;
+            --border: #e5e7eb;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .logo-emoji {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero .tagline {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+
+        /* Features */
+        .features {
+            padding: 80px 0;
+            background: var(--bg-alt);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-desc {
+            color: var(--text-light);
+        }
+
+        /* Demo */
+        .demo {
+            padding: 80px 0;
+        }
+
+        .demo-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .demo-terminal {
+            background: #1a1b26;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .terminal-header {
+            background: #16161e;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .terminal-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .terminal-button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-button.close { background: #ff5f57; }
+        .terminal-button.minimize { background: #ffbd2e; }
+        .terminal-button.maximize { background: #28c940; }
+
+        .terminal-title {
+            color: #a9b1d6;
+            font-family: monospace;
+            font-size: 14px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .terminal-content {
+            padding: 2rem;
+            font-family: 'Monaco', 'Menlo', monospace;
+            color: #c0caf5;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .terminal-command { color: #7dcfff; }
+        .terminal-comment { color: #565f89; font-style: italic; }
+        .terminal-output { color: #c0caf5; }
+
+        .prompt-input {
+            background: rgba(123, 97, 255, 0.1);
+            border: 1px solid rgba(123, 97, 255, 0.3);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            color: var(--text);
+        }
+
+        .prompt-input input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .prompt-input input::placeholder {
+            color: var(--text-light);
+        }
+
+        /* Installation */
+        .installation {
+            padding: 80px 0;
+            background: var(--bg-alt);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tab-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .code-block {
+            background: #1a1b26;
+            color: #c0caf5;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+
+        .code-block .comment { color: #565f89; }
+        .code-block .command { color: #7dcfff; }
+
+        /* Footer */
+        .footer {
+            background: var(--text);
+            color: white;
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .terminal-content {
+                padding: 1rem;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="logo">
+                    <span class="logo-emoji">🤖</span>
+                    ScriptMate
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#demo">Demo</a></li>
+                    <li><a href="#installation">Installation</a></li>
+                    <li><a href="https://github.com/jubaoliang/scriptmate" target="_blank">GitHub</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Your Intelligent Script Partner</h1>
+            <p class="tagline">Making command-line collaboration as seamless as working with a trusted companion</p>
+            <div class="cta-buttons">
+                <a href="#installation" class="btn btn-primary">
+                    🚀 Get Started
+                </a>
+                <a href="#demo" class="btn btn-secondary">
+                    📺 View Demo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">✨ Powerful Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3 class="feature-title">Natural Language Understanding</h3>
+                    <p class="feature-desc">Describe what you want in plain English and ScriptMate generates the appropriate shell commands.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔧</div>
+                    <h3 class="feature-title">Cross-Platform Support</h3>
+                    <p class="feature-desc">Works seamlessly on Windows, macOS, and Linux with intelligent platform detection.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3 class="feature-title">Safe Execution</h3>
+                    <p class="feature-desc">Requires user confirmation before execution and detects potentially dangerous commands.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3 class="feature-title">Detailed Explanations</h3>
+                    <p class="feature-desc">Understand the reasoning behind generated commands with comprehensive explanations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3 class="feature-title">Flexible Configuration</h3>
+                    <p class="feature-desc">Supports multiple LLM providers including OpenAI, Anthropic, Azure, and local models.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">Beautiful Interface</h3>
+                    <p class="feature-desc">Rich terminal output with colors, icons, and intuitive command history tracking.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo" id="demo">
+        <div class="container">
+            <h2 class="section-title">🎯 Live Demo</h2>
+            <div class="demo-container">
+                <div class="demo-terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-buttons">
+                            <div class="terminal-button close"></div>
+                            <div class="terminal-button minimize"></div>
+                            <div class="terminal-button maximize"></div>
+                        </div>
+                        <div class="terminal-title">scriptmate demo</div>
+                    </div>
+                    <div class="terminal-content">
+                        <div class="terminal-command">$ scriptmate generate "find all Python files in current directory"</div>
+                        <div class="terminal-comment"># ScriptMate generates the appropriate command:</div>
+                        <div class="terminal-output">find . -name "*.py" -type f</div>
+                        <br>
+                        <div class="terminal-comment"># Would you like to execute this command? (y/N): y</div>
+                        <div class="terminal-output">main.py</div>
+                        <div class="terminal-output">utils.py</div>
+                        <div class="terminal-output">cli.py</div>
+                        <br>
+                        <div class="terminal-command">$ scriptmate generate "show disk usage with human readable format"</div>
+                        <div class="terminal-comment"># On Linux/macOS:</div>
+                        <div class="terminal-output">df -h</div>
+                        <div class="terminal-comment"># On Windows:</div>
+                        <div class="terminal-output">wmic logicaldisk get size,freespace,caption</div>
+                    </div>
+                </div>
+                <div class="prompt-input">
+                    <input type="text" placeholder="Try typing: 'show memory usage' or 'list git branches'..." id="demo-input">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation Section -->
+    <section class="installation" id="installation">
+        <div class="container">
+            <h2 class="section-title">⚡ Quick Installation</h2>
+            <div class="tabs">
+                <div class="tab active" data-tab="pip">pip</div>
+                <div class="tab" data-tab="uv">uv</div>
+                <div class="tab" data-tab="source">From Source</div>
+            </div>
+            <div class="tab-content">
+                <div class="tab-pane active" id="pip-tab">
+                    <div class="code-block">
+                        <span class="comment"># Install using pip</span><br>
+                        <span class="command">pip install scriptmate</span>
+                    </div>
+                </div>
+                <div class="tab-pane" id="uv-tab" style="display:none;">
+                    <div class="code-block">
+                        <span class="comment"># Install using uv (recommended)</span><br>
+                        <span class="command">uv add scriptmate</span>
+                    </div>
+                </div>
+                <div class="tab-pane" id="source-tab" style="display:none;">
+                    <div class="code-block">
+                        <span class="comment"># Clone and install from source</span><br>
+                        <span class="command">git clone https://github.com/jubaoliang/scriptmate.git</span><br>
+                        <span class="command">cd scriptmate</span><br>
+                        <span class="command">uv sync</span><br>
+                        <span class="command">uv pip install -e .</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <h3>ScriptMate 🤖</h3>
+                <p>Making command-line collaboration as seamless as working with a trusted companion.</p>
+                <div class="footer-links">
+                    <a href="https://github.com/jubaoliang/scriptmate" target="_blank">GitHub</a>
+                    <a href="#">Documentation</a>
+                    <a href="#">Examples</a>
+                    <a href="#">Contributing</a>
+                </div>
+                <p class="copyright">© 2024 ScriptMate. Licensed under MIT License.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Tab functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Show active pane
+                    tabPanes.forEach(pane => {
+                        pane.style.display = pane.id === `${tabId}-tab` ? 'block' : 'none';
+                    });
+                });
+            });
+
+            // Demo input interactions
+            const demoInput = document.getElementById('demo-input');
+            if (demoInput) {
+                demoInput.addEventListener('focus', function() {
+                    this.placeholder = 'Try: show memory usage, list git branches, find Python files...';
+                });
+
+                demoInput.addEventListener('blur', function() {
+                    this.placeholder = 'Try typing: \'show memory usage\' or \'list git branches\'...';
+                });
+
+                // Add typing animation
+                demoInput.addEventListener('input', function() {
+                    if (this.value.length > 0) {
+                        this.style.borderColor = 'var(--accent)';
+                    } else {
+                        this.style.borderColor = 'rgba(123, 97, 255, 0.3)';
+                    }
+                });
+            }
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe feature cards and demo section
+            document.querySelectorAll('.feature-card, .demo-terminal, .tab-content').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+
+            // Header scroll effect
+            const header = document.querySelector('.header');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+                } else {
+                    header.style.boxShadow = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
